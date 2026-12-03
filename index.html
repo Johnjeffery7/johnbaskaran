@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John Baskaran · BA & PM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, outdoorsy; plain words, real numbers.
+   IDEA: a trail map. His career is a route with waypoints, drawn as you scroll.
+   PICTURE: a layered lake-and-mountain scene with a paddleboarder at dawn (his hobby, and "balance").
+   COLOUR and TYPE: white and lake teal, pine support, one coral accent; Manrope headings, Inter body.
+   LAYOUT: one long scroll: hero, numbers, how I work, the trail (experience), MBA work, skills, life, contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1a1f);--bg2:light-dark(#eef6f6,#10252b);--ink:light-dark(#10232a,#e8f1f2);--mute:light-dark(#4b5f66,#a7bcc1);
+--lake:light-dark(#0e5e6f,#5cc3d3);--pine:light-dark(#1f4d3a,#8fd1ae);--coral:light-dark(#d9482b,#ff8a6e);--line:light-dark(#d5e3e5,#22414a);--card:light-dark(#ffffff,#12292f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:var(--lake)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.alt{background:var(--bg2)}
+.lead{color:var(--mute);max-width:62ch;margin-top:14px;font-size:17.5px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,18px)}
+.brand{font:800 18px Manrope,sans-serif;color:var(--ink);text-decoration:none;flex:none}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;color:var(--mute);text-decoration:none;font-size:14.5px;font-weight:500;padding:10px 12px;border-radius:999px}
+.links a.on,.links a:hover{color:var(--ink);background:var(--bg2)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--coral);width:0}
+/* hero */
+.hero{position:relative;min-height:820px;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;background:linear-gradient(180deg,light-dark(#cfe9ec,#0c2a33) 0%,light-dark(#f7efe4,#16323a) 58%,var(--bg) 100%)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;padding:clamp(56px,7vw,96px) max(5vw,18px) 40px;max-width:1180px;margin:0 auto;width:100%}
+.hero .who{font-weight:600;color:var(--pine);font-size:16px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;margin-top:10px;max-width:13ch;letter-spacing:-.02em}
+.hero p.sub{font-size:clamp(17px,1.6vw,20px);max-width:52ch;margin-top:18px;color:var(--ink)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:22px;font-weight:600;font-size:15px}
+.flow span{background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+.flow i{width:22px;height:2px;background:var(--coral);display:inline-block}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--lake);color:var(--lake);background:var(--card);cursor:pointer;font:600 15.5px Inter,sans-serif}
+.btn.solid{background:var(--lake);color:light-dark(#fff,#062026)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:36px}
+.num{background:var(--card);padding:26px 24px}
+.num b{display:block;font:800 clamp(34px,4vw,46px)/1 Manrope,sans-serif;color:var(--lake);white-space:nowrap}
+.num span{display:block;margin-top:10px;color:var(--mute);font-size:15px}
+/* strategy steps */
+.steps{display:grid;gap:18px;margin-top:40px;counter-reset:s}
+.step{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;padding:26px 0;border-top:1px solid var(--line)}
+.step h3{font-size:26px;color:var(--lake)}
+.step .tag{color:var(--mute);font-size:14.5px;margin-top:6px}
+.step .proof{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15.5px}
+.step .proof b{color:var(--pine)}
+/* trail */
+.trail{position:relative;margin-top:44px;padding-left:46px}
+.trail svg.path{position:absolute;left:0;top:0;width:30px;height:100%;overflow:visible}
+.stop{position:relative;padding-bottom:44px}
+.stop::before{content:"";position:absolute;left:-41px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--lake);transition:background .4s}
+.stop.seen::before{background:var(--coral);border-color:var(--coral)}
+.when{font-weight:600;color:var(--coral);font-size:14.5px;white-space:nowrap}
+.stop h3{font-size:24px;margin-top:4px}
+.org{color:var(--mute);font-weight:500;margin-top:4px}
+.stop ul{margin:14px 0 0;padding-left:20px;max-width:75ch}
+.stop li{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chips span{font-size:13.5px;padding:5px 11px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--ink)}
+.side{font-size:14.5px;color:var(--mute);margin-top:10px}
+/* MBA */
+.mba-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:30px;align-items:start}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.badge b{font:800 44px/1 Manrope,sans-serif;color:var(--pine)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:30px}
+.proj{flex:0 0 min(86%,380px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.proj .course{font-size:13.5px;font-weight:600;color:var(--lake)}
+.proj p{font-size:15.5px;color:var(--mute)}
+.proj .take{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.proj .take b{color:var(--coral)}
+.railbtns{display:flex;gap:10px;justify-content:flex-end}
+.railbtns button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:34px}
+.sk>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sk h3{font-size:18px;margin-bottom:12px}
+/* life */
+.life{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
+.life svg{width:100%;height:auto;border-radius:20px}
+/* contact */
+.contact{background:light-dark(#0e5e6f,#0f3640);color:#f2fbfc}
+.contact h2{color:#fff}.contact .lead{color:#cfe7ea}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:30px}
+.cc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.cc small{color:#bfe0e4;font-size:13.5px}
+.cc .v{font-weight:600;overflow-wrap:anywhere;color:#fff}
+.cc a{color:#fff}
+.cc button{align-self:flex-start;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+footer{padding:22px max(5vw,18px);color:var(--mute);font-size:14px;text-align:center}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+#impact,#trail{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22840%22 height=%22600%22 viewBox=%220 0 840 600%22%3E%3Cpath d=%22M-20 30 C 150 -10 260 80 420 30 S 700 -15 860 30%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M-20 68 C 150 28 260 118 420 68 S 700 23 860 68%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M-20 106 C 150 66 260 156 420 106 S 700 61 860 106%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M-20 144 C 150 104 260 194 420 144 S 700 99 860 144%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M-20 182 C 150 142 260 232 420 182 S 700 137 860 182%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M-20 220 C 150 180 260 270 420 220 S 700 175 860 220%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M-20 258 C 150 218 260 308 420 258 S 700 213 860 258%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M-20 296 C 150 256 260 346 420 296 S 700 251 860 296%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M-20 334 C 150 294 260 384 420 334 S 700 289 860 334%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M-20 372 C 150 332 260 422 420 372 S 700 327 860 372%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M-20 410 C 150 370 260 460 420 410 S 700 365 860 410%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M-20 448 C 150 408 260 498 420 448 S 700 403 860 448%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M-20 486 C 150 446 260 536 420 486 S 700 441 860 486%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M-20 524 C 150 484 260 574 420 524 S 700 479 860 524%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M-20 562 C 150 522 260 612 420 562 S 700 517 860 562%22 fill=%22none%22 stroke=%22rgb(14,94,111)%22 stroke-opacity=%22.09%22 stroke-width=%221.4%22/%3E%3C/svg%3E");background-size:840px 600px}
+
+#how{position:relative;padding-bottom:clamp(200px,22vw,300px);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221600%22 height=%22260%22 viewBox=%220 0 1600 260%22%3E%3Cpath d=%22M0 200 C300 150 500 190 800 160 S1300 150 1600 190 V260 H0Z%22 fill=%22%239fc7c0%22 opacity=%22.6%22/%3E%3Cpath d=%22M0 260 L25.2 140 L50.4 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M29 260 L67.22 78 L105.44 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M70 260 L92.89 151 L115.78 260Z%22 fill=%22%231f4d3a%22/%3E%3Cpath d=%22M98 260 L117.32 168 L136.64 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M141 260 L167.67 133 L194.34 260Z%22 fill=%22%231f4d3a%22/%3E%3Cpath d=%22M174 260 L206.76 104 L239.51999999999998 260Z%22 fill=%22%231a4233%22/%3E%3Cpath d=%22M211 260 L237.25 135 L263.5 260Z%22 fill=%22%231f4d3a%22/%3E%3Cpath d=%22M240 260 L265.83 137 L291.65999999999997 260Z%22 fill=%22%231f4d3a%22/%3E%3Cpath d=%22M266 260 L302.12 88 L338.24 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M300 260 L323.94 146 L347.88 260Z%22 fill=%22%231f4d3a%22/%3E%3Cpath d=%22M335 260 L361.67 133 L388.34 260Z%22 fill=%22%231a4233%22/%3E%3Cpath d=%22M372 260 L393.21 159 L414.42 260Z%22 fill=%22%231a4233%22/%3E%3Cpath d=%22M408 260 L444.75 85 L481.5 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M450 260 L475.41 139 L500.82 260Z%22 fill=%22%231f4d3a%22/%3E%3Cpath d=%22M483 260 L514.5 110 L546.0 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M511 260 L544.6 100 L578.2 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M537 260 L563.67 133 L590.34 260Z%22 fill=%22%231a4233%22/%3E%3Cpath d=%22M585 260 L612.09 131 L639.18 260Z%22 fill=%22%231a4233%22/%3E%3Cpath d=%22M617 260 L646.82 118 L676.64 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M662 260 L688.46 134 L714.92 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M702 260 L725.1 150 L748.2 260Z%22 fill=%22%231f4d3a%22/%3E%3Cpath d=%22M737 260 L762.83 137 L788.66 260Z%22 fill=%22%231f4d3a%22/%3E%3Cpath d=%22M765 260 L784.95 165 L804.9 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M811 260 L837.25 135 L863.5 260Z%22 fill=%22%231a4233%22/%3E%3Cpath d=%22M854 260 L890.12 88 L926.24 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M902 260 L929.93 127 L957.86 260Z%22 fill=%22%231f4d3a%22/%3E%3Cpath d=%22M949 260 L973.15 145 L997.3 260Z%22 fill=%22%231f4d3a%22/%3E%3Cpath d=%22M988 260 L1012.15 145 L1036.3 260Z%22 fill=%22%231a4233%22/%3E%3Cpath d=%22M1034 260 L1064.66 114 L1095.32 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M1065 260 L1093.35 125 L1121.7 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M1109 260 L1136.51 129 L1164.02 260Z%22 fill=%22%231a4233%22/%3E%3Cpath d=%22M1152 260 L1176.15 145 L1200.3 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M1181 260 L1201.37 163 L1221.74 260Z%22 fill=%22%231a4233%22/%3E%3Cpath d=%22M1214 260 L1240.25 135 L1266.5 260Z%22 fill=%22%231a4233%22/%3E%3Cpath d=%22M1259 260 L1284.2 140 L1309.4 260Z%22 fill=%22%231f4d3a%22/%3E%3Cpath d=%22M1295 260 L1318.52 148 L1342.04 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M1335 260 L1354.53 167 L1374.06 260Z%22 fill=%22%231f4d3a%22/%3E%3Cpath d=%22M1372 260 L1409.59 81 L1447.18 260Z%22 fill=%22%231f4d3a%22/%3E%3Cpath d=%22M1407 260 L1445.64 76 L1484.28 260Z%22 fill=%22%231a4233%22/%3E%3Cpath d=%22M1443 260 L1462.32 168 L1481.64 260Z%22 fill=%22%23245a44%22/%3E%3Cpath d=%22M1478 260 L1505.51 129 L1533.02 260Z%22 fill=%22%231f4d3a%22/%3E%3Cpath d=%22M1524 260 L1553.82 118 L1583.64 260Z%22 fill=%22%231a4233%22/%3E%3Cpath d=%22M1571 260 L1591.79 161 L1612.58 260Z%22 fill=%22%23245a44%22/%3E%3C/svg%3E"),linear-gradient(var(--bg2),var(--bg2));background-repeat:repeat-x,no-repeat;background-position:bottom left,0 0;background-size:1600px 260px,auto}
+#mba{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221600%22 height=%22420%22 viewBox=%220 0 1600 420%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 300 L180 200 L320 260 L520 120 L700 240 L860 170 L1040 250 L1220 140 L1400 230 L1600 180 V420 H0Z%22 fill=%22%23cfe3dd%22/%3E%3Cpath d=%22M0 350 L220 270 L420 330 L640 250 L880 330 L1100 260 L1320 330 L1600 280 V420 H0Z%22 fill=%22%23a9cbbf%22/%3E%3Cpath d=%22M0 390 C400 350 800 400 1600 360 V420 H0Z%22 fill=%22%2386b3a5%22/%3E%3C/svg%3E"),linear-gradient(180deg,light-dark(#fbf3ea,#10252b),light-dark(#eaf4f1,#10252b));background-repeat:no-repeat;background-position:bottom center,0 0;background-size:100% 340px,auto;padding-bottom:clamp(160px,18vw,260px)}
+#life{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221600%22 height=%22700%22 viewBox=%220 0 1600 700%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22a%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23f6c99f%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23f3e3cf%22/%3E%3Cstop offset=%221%22 stop-color=%22%23cfe6e6%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22b%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%235aa3ad%22/%3E%3Cstop offset=%221%22 stop-color=%22%23174f5b%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%221600%22 height=%22700%22 fill=%22url(%23a)%22/%3E%3Ccircle cx=%221180%22 cy=%22260%22 r=%2290%22 fill=%22%23ffb98a%22 opacity=%22.9%22/%3E%3Cpath d=%22M0 430 L200 300 L340 360 L560 210 L760 360 L940 280 L1120 380 L1320 250 L1600 400 V480 H0Z%22 fill=%22%238fb8bc%22/%3E%3Cpath d=%22M0 470 L260 380 L460 440 L700 350 L960 450 L1200 370 L1460 440 L1600 410 V500 H0Z%22 fill=%22%233f7c80%22/%3E%3Crect y=%22480%22 width=%221600%22 height=%22220%22 fill=%22url(%23b)%22/%3E%3Cpath d=%22M1120 500 h120 M1100 530 h160 M1130 560 h100%22 stroke=%22%23ffd2ae%22 stroke-width=%225%22 opacity=%22.5%22/%3E%3Cg stroke=%22%23d9f1f4%22 stroke-width=%223%22 opacity=%22.4%22%3E%3Cpath d=%22M100 560h120M400 610h160M700 580h90M200 650h140%22/%3E%3C/g%3E%3Cg transform=%22translate(1180 540)%22%3E%3Cpath d=%22M-120 6 Q0 22 124 4 Q118 16 -114 18Z%22 fill=%22%23f4f7f6%22/%3E%3Cpath d=%22M-8 6 L-3 -54 L11 -54 L13 6Z%22 fill=%22%2314323a%22/%3E%3Cpath d=%22M-16 -54 Q3 -104 24 -56Z%22 fill=%22%23d9482b%22/%3E%3Ccircle cx=%225%22 cy=%22-116%22 r=%2214%22 fill=%22%237a4b33%22/%3E%3Cpath d=%22M20 -80 L76 -150 M76 -150 L62 50%22 stroke=%22%23222%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%232b3a3d%22 stroke-width=%223%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M300 150 q12 -10 24 0 q12 -10 24 0%22/%3E%3Cpath d=%22M380 120 q9 -8 18 0 q9 -8 18 0%22/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;min-height:640px;display:flex;align-items:center}
+#life .life{display:block;width:100%}
+#life .lifecard{max-width:520px;background:light-dark(rgba(255,255,255,.88),rgba(11,26,31,.85));backdrop-filter:blur(6px);border-radius:22px;padding:clamp(24px,3vw,40px);box-shadow:0 20px 50px rgba(10,40,50,.18)}
+.contact{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221600%22 height=%22700%22 viewBox=%220 0 1600 700%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22n%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23071c24%22/%3E%3Cstop offset=%221%22 stop-color=%22%230f4652%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%221600%22 height=%22700%22 fill=%22url(%23n)%22/%3E%3Ccircle cx=%22392%22 cy=%22227%22 r=%221.5%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%22512%22 cy=%22195%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%221173%22 cy=%224%22 r=%221.5%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%22931%22 cy=%2286%22 r=%221.5%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%22594%22 cy=%22292%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%22424%22 cy=%22217%22 r=%221%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%22121%22 cy=%2231%22 r=%221%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22345%22 cy=%22304%22 r=%221%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%2283%22 cy=%22279%22 r=%222%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22510%22 cy=%22164%22 r=%221%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%221083%22 cy=%22149%22 r=%222%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22410%22 cy=%22244%22 r=%221%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%22898%22 cy=%22210%22 r=%222%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%22448%22 cy=%22215%22 r=%222%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%221325%22 cy=%22219%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%22384%22 cy=%2216%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%22518%22 cy=%22124%22 r=%221%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%22854%22 cy=%22133%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%22105%22 cy=%22161%22 r=%221%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22825%22 cy=%2220%22 r=%222%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%22190%22 cy=%22220%22 r=%221%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22338%22 cy=%22172%22 r=%221.5%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22965%22 cy=%22161%22 r=%222%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22440%22 cy=%22137%22 r=%221.5%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%221016%22 cy=%2238%22 r=%221.5%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%221368%22 cy=%2297%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%221268%22 cy=%2265%22 r=%221.5%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22123%22 cy=%2285%22 r=%222%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22967%22 cy=%22206%22 r=%222%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%226%22 cy=%22108%22 r=%221%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%221249%22 cy=%22131%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%221576%22 cy=%22195%22 r=%221%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22109%22 cy=%22103%22 r=%221%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%221245%22 cy=%22169%22 r=%222%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22900%22 cy=%2213%22 r=%221%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%221424%22 cy=%22304%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%221148%22 cy=%22131%22 r=%221%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%22742%22 cy=%2240%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%22710%22 cy=%2238%22 r=%221%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22929%22 cy=%22195%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%22795%22 cy=%22119%22 r=%222%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%22194%22 cy=%2239%22 r=%221%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22749%22 cy=%22262%22 r=%222%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%221456%22 cy=%22227%22 r=%221%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22401%22 cy=%22154%22 r=%222%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%22242%22 cy=%22285%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%22333%22 cy=%2290%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%221012%22 cy=%22173%22 r=%221.5%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%229%22 cy=%2286%22 r=%221%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22638%22 cy=%2261%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%221465%22 cy=%22307%22 r=%222%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22155%22 cy=%22266%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%22600%22 cy=%22182%22 r=%221%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%221283%22 cy=%220%22 r=%221%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22641%22 cy=%22278%22 r=%222%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22625%22 cy=%22259%22 r=%222%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%221264%22 cy=%22226%22 r=%222%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%22515%22 cy=%22305%22 r=%221.5%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22696%22 cy=%2268%22 r=%222%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%221240%22 cy=%2273%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%22761%22 cy=%22101%22 r=%221.5%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%221271%22 cy=%2247%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%221322%22 cy=%2291%22 r=%221.5%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%22761%22 cy=%22167%22 r=%221%22 fill=%22%23fff%22 opacity=%220.6%22/%3E%3Ccircle cx=%2247%22 cy=%22309%22 r=%221%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%221545%22 cy=%2245%22 r=%221.5%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%22324%22 cy=%2293%22 r=%222%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%221175%22 cy=%2239%22 r=%221%22 fill=%22%23fff%22 opacity=%220.4%22/%3E%3Ccircle cx=%221334%22 cy=%22245%22 r=%221%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%221352%22 cy=%22155%22 r=%222%22 fill=%22%23fff%22 opacity=%220.9%22/%3E%3Ccircle cx=%221320%22 cy=%22140%22 r=%2246%22 fill=%22%23f3efe0%22 opacity=%22.9%22/%3E%3Cpath d=%22M0 470 L220 330 L380 410 L600 270 L820 420 L1000 330 L1200 440 L1400 320 L1600 430 V520 H0Z%22 fill=%22%230c3a43%22/%3E%3Cpath d=%22M0 520 L300 430 L520 490 L780 410 L1040 500 L1300 430 L1600 490 V560 H0Z%22 fill=%22%23082c33%22/%3E%3Crect y=%22555%22 width=%221600%22 height=%22145%22 fill=%22%2306232a%22/%3E%3Cpath d=%22M1300 590 h40 M1290 615 h60 M1305 640 h30%22 stroke=%22%23f3efe0%22 stroke-width=%223%22 opacity=%22.35%22/%3E%3C/svg%3E") center/cover no-repeat;min-height:620px}
+.contact .cc{background:rgba(6,30,36,.55);backdrop-filter:blur(4px)}
+
+@media(max-width:860px){.hero{min-height:0}.hero svg.scene{position:relative;order:2;height:300px;inset:auto}.hero .txt{max-width:none}.step{grid-template-columns:minmax(0,1fr);gap:12px}.mba-top,.life{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links{display:none}.trail{padding-left:36px}.stop::before{left:-33px;width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}#trailLine{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="#top">John Baskaran</a>
+<div class="links" id="links"><a href="#impact">Impact</a><a href="#how">How I work</a><a href="#trail">Experience</a><a href="#mba">MBA work</a><a href="#skills">Skills</a><a href="#life">Life</a><a href="#contact">Contact</a></div></div><div id="prog"></div></nav>
+
+<header class="hero" id="top">
+<svg class="scene" viewBox="0 0 1440 820" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#ff9f7a"/></linearGradient>
+<linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb3bd"/><stop offset="1" stop-color="#a9cfd3"/></linearGradient>
+<linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f78"/><stop offset="1" stop-color="#4f8f95"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa9b5"/><stop offset="1" stop-color="#1f5f6c"/></linearGradient>
+<g id="tree"><path d="M0 0 L-14 34 L-6 34 L-18 62 L18 62 L6 34 L14 34 Z" fill="#1d4a3c"/><rect x="-2.5" y="62" width="5" height="10" fill="#14332a"/></g>
+</defs>
+<g transform="translate(150 120)"><circle cx="1080" cy="300" r="70" fill="url(#sun)" opacity=".95"/><path d="M420 600 L600 440 L700 500 L860 400 L1000 470 L1180 380 L1380 470 L1600 420 L1600 600Z" fill="#b9d7da" opacity=".7"/><g fill="none" stroke="#3a4b4f" stroke-width="2.5" stroke-linecap="round"><path d="M820 230 q10 -9 20 0 q10 -9 20 0"/><path d="M880 200 q8 -7 16 0 q8 -7 16 0"/><path d="M760 262 q7 -6 14 0 q7 -6 14 0"/></g>
+<path d="M380 600 L760 300 L860 380 L980 250 L1140 420 L1260 330 L1440 470 L1440 600 L380 600Z" fill="url(#m1)"/>
+<path d="M980 250 L1010 285 L995 282 L980 300 L966 280 L952 284Z" fill="#f4fbfb" opacity=".9"/>
+<path d="M520 600 L820 400 L920 470 L1060 360 L1200 480 L1320 420 L1440 500 L1440 600 L520 600Z" fill="url(#m2)"/>
+<g opacity=".95"><use href="#tree" x="700" y="500"/><use href="#tree" x="740" y="515"/><use href="#tree" x="1300" y="505"/><use href="#tree" x="1345" y="520"/><use href="#tree" x="1390" y="498"/><use href="#tree" x="660" y="520"/></g>
+<rect x="-400" y="590" width="2000" height="300" fill="url(#w)"/>
+<g stroke="#cfeef2" stroke-width="2" opacity=".5" stroke-linecap="round"><path d="M700 640h80M860 670h120M1040 640h60M1180 700h140M760 730h90M980 760h110"/></g>
+<rect x="380" y="575" width="1200" height="26" fill="#ffffff" opacity=".35"/><path d="M1040 610 q40 8 80 0" stroke="#ffe2c4" stroke-width="3" opacity=".7" fill="none"/><path d="M1050 630 h60 M1035 650 h90 M1055 672 h50" stroke="#ffd6b5" stroke-width="4" opacity=".45"/>
+<g transform="translate(960 640)">
+<ellipse cx="0" cy="16" rx="90" ry="7" fill="#0f3f49" opacity=".35"/>
+<path d="M-88 6 Q0 18 92 4 Q88 12 -84 13 Z" fill="#f2f6f5"/>
+<path d="M-82 12 Q0 20 86 10" stroke="#d9482b" stroke-width="3" fill="none"/>
+<path d="M-6 6 L-2 -40 L8 -40 L10 6 Z" fill="#14323a"/>
+<path d="M-12 -40 Q2 -78 18 -42 Z" fill="#d9482b"/>
+<circle cx="4" cy="-86" r="10" fill="#7a4b33"/>
+<path d="M14 -60 L56 -110 M56 -110 L46 40" stroke="#2b2b2b" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M40 30 L52 30 L50 52 L42 52Z" fill="#2b2b2b"/>
+</g></g>
+</svg>
+
+<div class="txt">
+<div class="who">Business Analyst · Product Manager · MBA</div>
+<h1>Start with the user. Build what matters.</h1>
+<p class="sub">I'm John. For 5+ years I've turned real user problems into clear requirements and products people actually use, across SaaS, healthcare tech and B2C.</p>
+<div class="flow" aria-label="How I work: problem, requirements, product, people"><span>Problem</span><i></i><span>Requirements</span><i></i><span>Product</span><i></i><span>People who use it</span></div>
+<div class="cta"><a class="btn solid" href="#contact">Let's talk</a><a class="btn" href="https://www.linkedin.com/in/john-b-1b09a5156/">LinkedIn</a><a class="btn" href="#trail">See my journey</a></div>
+</div>
+</header>
+
+<section class="band" id="impact"><div class="wrap">
+<h2 class="reveal">Results, not just tasks</h2>
+<p class="lead reveal">A few numbers from my work. Each one came from listening to users, then making a clear plan.</p>
+<div class="nums reveal" id="nums"></div>
+</div></section>
+
+<section class="band alt" id="how"><div class="wrap">
+<h2 class="reveal">How I work</h2>
+<p class="lead reveal">Five steps I follow on every project, whether I'm the BA, the BSA or the PM. Each step comes with real proof from my work.</p>
+<div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="trail"><div class="wrap">
+<h2 class="reveal">My trail so far</h2>
+<p class="lead reveal">From writing code to shaping products. Scroll down the path.</p>
+<div class="trail" id="trailBox">
+<svg class="path" aria-hidden="true" preserveAspectRatio="none"><line x1="15" y1="0" x2="15" y2="100%" stroke="var(--line)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><line id="trailLine" x1="15" y1="0" x2="15" y2="0" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/></svg>
+<div id="stops"></div>
+</div>
+</div></section>
+
+<section class="band alt" id="mba"><div class="wrap">
+<h2 class="reveal">MBA: the business side</h2>
+<p class="lead reveal">My MBA taught me to think like the business, not just the build. These projects show how I plan, decide and lead.</p>
+<div class="mba-top reveal">
+<div class="badge"><b>3.58</b> GPA
+<h3 style="margin-top:14px">MBA, International Business</h3>
+<p class="org">Trinity Western University, BC, Canada · Jan 2024 – Aug 2025</p>
+<p class="side">Courses included strategic management, managerial accounting, corporate finance, global capital markets, international business strategy, business economics and global operations management.</p></div>
+<div class="badge" style="border-color:var(--coral)"><h3>Won the Business Strategy Game</h3>
+<p style="margin-top:10px;color:var(--mute)">I led a team of 3 to win the Business Strategy Game against our MBA cohort, and we ranked in the global top 50 teams on ROI and earnings per share.</p>
+<p class="side" style="margin-top:16px"><b style="color:var(--ink)">B.Tech, Computer Science Engineering</b><br>Karunya Institute of Science and Technology, India · 2014 – 2018. I led a peer tech team that built a web app for the campus sports event (KEMT), and did two projects in technical management and core operations management.</p></div>
+</div>
+<div class="rail" id="rail" tabindex="0" aria-label="MBA projects"></div>
+<div class="railbtns"><button id="prev" aria-label="Previous project">‹</button><button id="next" aria-label="Next project">›</button></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+<h2 class="reveal">What I bring</h2>
+<p class="lead reveal">All in one place, no menus to open.</p>
+<div class="sk" id="sk"></div>
+</div></section>
+
+<section class="band" id="life"><div class="wrap life"><div class="lifecard reveal">
+<h2>Off the clock</h2>
+<p class="lead">You'll usually find me out paddleboarding, or on a hiking trail. Paddleboarding is all about balance: small, steady corrections while the water keeps moving. That's how I like to run projects too.</p>
+<p class="lead">Hiking taught me the rest: plan the route, check the conditions, and keep the whole group moving together.</p>
+</div></div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+<h2>Let's build something users love</h2>
+<p class="lead">I'm open to Business Analyst, Business Systems Analyst, Product Owner and Product Manager roles across Canada, and I'm willing to relocate.</p>
+<div class="cards">
+<div class="cc"><small>Email</small><span class="v">johnjeffery.b@gmail.com</span><button data-copy="johnjeffery.b@gmail.com">Copy email</button></div>
+<div class="cc"><small>Secondary email</small><span class="v">johnjefferyb45@gmail.com</span><button data-copy="johnjefferyb45@gmail.com">Copy email</button></div>
+<div class="cc"><small>Phone</small><span class="v">+1 778-858-4833</span><button data-copy="+1 778-858-4833">Copy number</button></div>
+<div class="cc"><small>LinkedIn</small><a class="v" href="https://www.linkedin.com/in/john-b-1b09a5156/">linkedin.com/in/john-b-1b09a5156</a></div>
+</div>
+<p id="toast" role="status" aria-live="polite" style="margin-top:16px;min-height:1.5em;color:#cfe7ea"></p>
+</div></section>
+<footer>© John Baskaran · Business Analyst & Product Manager</footer>
+
+<script>
+{
+const nums=[["5+","years as a BA and PM"],["3.9→4.2","CSAT in six months at Innovaccer"],["~60%","less manual reporting with dashboards"],["$5M","pre-sales win I helped build the case for"],["6 / 0","client go-lives in one day / rollbacks"],["700+","Jira tickets resolved, Tier 1–3"],["16 of 17","production releases tested and shipped"],["+13%","platform visits from my freelance roadmap"]];
+document.getElementById('nums').innerHTML=nums.map(([a,b])=>`<div class="num"><b>${a}</b><span>${b}</span></div>`).join('');
+
+const steps=[
+["Discover","Listen first","I start with the people. I talk to users and clients, read feedback and look at usage data to find the real problem.","At Innovaccer, I dug into customer feedback and usage with our Senior Director of Consumer Experience. The fixes that followed moved <b>CSAT from 3.9 to 4.2</b>."],
+["Define","Make it clear","I turn what I learn into plain, testable requirements: PRDs, BRDs, user stories and acceptance criteria that teams can build from.","At EMD, I wrote BRDs, FRDs, FSDs and use cases for <b>three healthcare apps</b> (EMR, EHR, PACS) for US and Japan clients."],
+["Design","Show, don't tell","I map workflows and build wireframes and prototypes, so everyone agrees on the solution before code is written.","At Agira, I built wireframes and process flows in Figma and Draw.io for sign-off, and standard templates <b>cut documentation by ~40%</b>."],
+["Deliver","Ship it safely","I work in Agile with engineering and QA, manage the backlog, run UAT and get releases ready.","<b>Six client go-lives in one day with zero rollbacks</b> at Agira, and 16 of 17 releases tested and shipped at EMD."],
+["Measure","Learn and improve","After launch I track adoption and KPIs, then use the numbers to decide what's next.","Mixpanel, Power BI and Looker dashboards for DAU/MAU, CSAT and OKRs <b>cut manual reporting by ~60%</b>."]];
+document.getElementById('steps').innerHTML=steps.map(([h,t,d,p])=>`<div class="step reveal"><div><h3>${h}</h3><div class="tag">${t}</div></div><p>${d}</p><div class="proof">${p}</div></div>`).join('');
+
+const stops=[
+["Sep 2025 – Present","Business Analyst / Product Manager","Freelance",["Read through client feedback on a B2C platform, found where workflows broke, and redesigned the flows. Satisfaction rose about 7%.","Wrote 2 product specs and planned the full roadmap across engineering, UI/UX, support, database and infrastructure. Platform visits grew 13%.","Worked with marketing on competitive analysis, pricing and market positioning.","Built a production and inventory tracking system for a restaurant: owned the backlog, wrote user stories and tested features before release.","Use AI every day: ChatGPT, Claude, Copilot, Fathom and Productboard Spark for discovery and prioritization, plus n8n and Zapier for automation."],["Product strategy","Roadmapping","PRDs","User journeys","Pricing","AI tools","n8n","Zapier"]],
+["Jan 2024 – Aug 2025","MBA, International Business","Trinity Western University, BC",["Full-time MBA in Canada, GPA 3.58. See my project work further down the page."],["Strategy","Finance","Operations","HR","Business law"]],
+["Sep 2022 – Dec 2023","Associate, Business Analysis","Innovaccer Analytics · Healthcare SaaS",["Worked with product, engineering, data, architecture and clinical teams on 5+ workstreams at once, turning needs into PRDs, requirements and feature priorities.","Analyzed customer feedback and usage with senior leaders. CSAT went from 3.9 to 4.2 in six months.","Built Mixpanel, Power BI and Looker reporting on DAU/MAU, adoption, CSAT, OKRs and KPIs. Manual reporting fell about 60%.","Supported product launches, go-to-market, onboarding and adoption with directors and VPs.","Defined data mappings and validation rules for claims and clinical data, and helped build the business case behind a $5M pre-sales win."],["PRDs","Product analytics","Mixpanel","Power BI","Looker","Go-to-market","Data mapping","UAT"],"Recognized as a Stellar Performer in the 2023 annual review, and for customer adoption and success work."],
+["May 2021 – Aug 2022","Business Analyst","Agira Technologies · Enterprise SaaS",["Took features for a cloud SaaS platform from client discovery to design, handoff, launch and post-go-live support.","Led enhancements and automation for several client accounts under the CTO, with user stories, priorities and delivery plans.","Wrote API and integration requirements (MuleSoft, REST/SOAP, RAML, DataWeave, OAuth 2.0/JWT, SSO) and supported developers through testing.","Set up Agile practices, sprint cadence and RAID tracking, and mentored 2–3 junior BAs.","Delivered six e-commerce client go-lives in one day with zero rollbacks."],["User stories","MuleSoft","REST/SOAP","SSO","Figma","Agile","Mentoring"],"On weekends in 2022–2023, I also worked with a Bangalore e-commerce marketplace (Himpact Technologies) on client onboarding, pre-sales research, payment policies aligned with RBI guidelines, wireframes and hiring junior BAs."],
+["Aug 2020 – Mar 2021","Junior Business Analyst","EMD Systems Software · Healthcare IT",["Turned clinical workflows into BRDs, FRDs, FSDs, SRS, ERDs and use cases for three healthcare apps (EMR, EHR, PACS) for US and Japan clients.","Point of contact for my features in a lean team of two developers and one QA.","Supported HL7 and DICOM integrations, including schema mapping and MRI/CT workflows, with API testing and SQL checks.","Resolved about 700 Jira tickets across Tier 1–3 support, and wrote an SOP after fixing a critical PACS engine conflict.","Ran UAT, integration and regression testing across 16 of 17 releases."],["BRD/FRD","HL7","DICOM","SQL Server","Jira","UAT","Balsamiq"]],
+["Jul 2018 – Feb 2020","Software Developer Trainee","National Informatics Centre, India",["Started on ransomware and malware analysis, then moved to software-defined networking (SDN), then to Java development.","Built and maintained government apps in Java, Spring Boot, Hibernate and SQL, including backend microservices.","Built REST/SOAP integrations secured with OAuth 2.0 and JWT, with code in GitHub.","Handled testing, debugging and production support by tracing issues through system logs."],["Java","Spring Boot","Microservices","SDN","Malware analysis","OAuth 2.0","JWT","GitHub"]]];
+document.getElementById('stops').innerHTML=stops.map(([w,r,o,b,c,n])=>`<div class="stop reveal"><div class="when">${w}</div><h3>${r}</h3><div class="org">${o}</div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div>${n?`<p class="side">${n}</p>`:''}</div>`).join('');
+
+const proj=[
+["MBA 571 · Operations Management","Fixing operations at a healthcare tech company","Individual paper on Innovaccer: slow client delivery, data migration issues and delayed UK and UAE expansion.","Proposed a Lean Startup <b>build-measure-learn</b> loop for an AI assistant, Agile for the expansions, and better onboarding."],
+["MBA 684 · Business Strategy","5-year strategy for Juniper Networks","Team of 3. Built a plan to move Juniper from hardware toward AI-powered secure networking and SaaS.","Used the Business Model Canvas and the McKinsey 7S framework. Our forecast aimed for <b>45%+ recurring revenue by 2030</b>."],
+["Project Management","Green Computing Research Project","Planned a 6-month, $500,000 project from start to finish: team, schedule, budget and milestones.","Built a weighted decision matrix to pick the PM, a 180-day WBS, SMART milestones and the finance case: <b>NPV $1.31M, ROI 39%</b>, payback in year 3."],
+["MBA 552 · Human Resource Management","HR's role in international mergers","Research paper with a classmate on why mergers often fail on culture, communication and losing key people.","Set out a phased integration roadmap with <b>clear communication and talent retention</b> at its centre."],
+["MBA 663 · International Business Law","Doing business in South Korea","Group of 5. Explained South Korea's legal system, courts and trade agreements for foreign companies.","Showed how its written laws and FTAs with Canada and <b>50+ countries</b> lower the risk of entering the market."]];
+document.getElementById('rail').innerHTML=proj.map(([c,t,d,k])=>`<article class="proj"><div class="course">${c}</div><h3>${t}</h3><p>${d}</p><div class="take">${k}</div></article>`).join('');
+
+const sk=[
+["Product management","Product discovery, product strategy, roadmapping, PRDs, MVP definition, feature prioritization, market and competitive analysis, pricing and positioning, go-to-market, product launch"],
+["Business and systems analysis","Requirements elicitation, stakeholder management, As-Is/To-Be, gap analysis, BPMN, BRD/FRD/FSD, use cases, user stories, acceptance criteria, traceability, solution design"],
+["Delivery","SDLC: Agile/Scrum, Waterfall and Hybrid, backlog refinement, sprint planning, scope management, UAT, SIT, integration and regression testing, release and change management"],
+["Data and analytics","SQL, SQL Server, Power BI, Looker, Mixpanel, KPI and OKR design, DAU/MAU, data mapping and validation"],
+["Integrations and tech","REST/SOAP APIs, MuleSoft, RAML, DataWeave, OAuth 2.0/JWT, SSO, HL7, DICOM, Java, Spring Boot, microservices, SDN"],
+["Tools and AI","Jira, Confluence, Figma, Balsamiq, Draw.io, Notion, Productboard Spark, ChatGPT, Claude, Copilot, Fathom, n8n, Zapier"]];
+document.getElementById('sk').innerHTML=sk.map(([h,l])=>`<div class="reveal"><h3>${h}</h3><div class="chips">${l.split(', ').map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const rail=document.getElementById('rail');
+const go=d=>{const card=rail.querySelector('.proj');const w=card?card.getBoundingClientRect().width+18:300;rail.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const box=document.getElementById('trailBox'),line=document.getElementById('trailLine'),prog=document.getElementById('prog');
+const secs=[...document.querySelectorAll('#links a')].map(a=>[a,document.querySelector(a.getAttribute('href'))]);
+const onScroll=()=>{
+const r=box.getBoundingClientRect(),vh=innerHeight;
+const p=Math.min(1,Math.max(0,(vh*0.6-r.top)/r.height));
+line.setAttribute('y2',(p*r.height).toFixed(0));
+document.querySelectorAll('.stop').forEach(s=>{if(s.getBoundingClientRect().top<vh*0.6)s.classList.add('seen');else s.classList.remove('seen')});
+const d=document.documentElement;prog.style.width=(100*d.scrollTop/Math.max(1,d.scrollHeight-vh))+'%';
+let cur=null;secs.forEach(([a,s])=>{if(s&&s.getBoundingClientRect().top<120)cur=a});secs.forEach(([a])=>a.classList.toggle('on',a===cur));
+};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+const toast=document.getElementById('toast');
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+try{await navigator.clipboard.writeText(b.dataset.copy);toast.textContent='Copied: '+b.dataset.copy}catch(e){toast.textContent='Copy blocked here. Please select the text instead.'}
+}));
+}
+</script>
+</body>
+</html>
